@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "رحلة حجز العمرة في وكالة الرواق (مثال توضيحي)",
+    "locale": "ar",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-umrah-booking-20261209-221850/umrah-booking.html",
+    "legend": {
+      "entries": {
+        "external": { "label": "المعتمر" },
+        "frontend": { "label": "تواصل مع العميل" },
+        "backend": { "label": "عمل الوكالة" },
+        "database": { "label": "وثائق" },
+        "security": { "label": "قرار أو حالة خاصة" }
+      }
+    },
+    "views": [
+      { "id": "sales", "label": "مرحلة البيع", "focus": ["ad", "whatsapp", "followup", "booking"], "note": "من الإعلان إلى دفع العربون" },
+      { "id": "visa", "label": "مرحلة التأشيرة", "focus": ["docs", "visa", "rejected", "refund"], "note": "الوثائق والتأشيرة وما يحدث عند الرفض" },
+      { "id": "trip", "label": "التجهيز للسفر", "focus": ["flights", "payment", "travel"], "note": "الحجوزات والدفع النهائي والسفر" }
+    ]
+  },
+  "lanes": [
+    { "id": "client", "label": "المعتمر" },
+    { "id": "agency", "label": "الوكالة: المبيعات" },
+    { "id": "ops", "label": "الوكالة: الإجراءات" },
+    { "id": "exc", "label": "حالات خاصة", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "p-sales", "label": "البيع", "fromCol": 0, "toCol": 2, "variant": "emphasis" },
+    { "id": "p-visa", "label": "الوثائق والتأشيرة", "fromCol": 3, "toCol": 3 },
+    { "id": "p-trip", "label": "التجهيز والسفر", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["ad", "whatsapp", "booking", "docs", "visa", "flights", "payment", "travel"],
+  "nodes": [
+    { "id": "ad", "lane": "client", "col": 0, "type": "external", "icon": "person", "label": "يرى العرض", "sublabel": "إعلان فيسبوك أو إنستغرام", "explanation": "يبدأ كل شيء بإعلان ممول لعرض العمرة، وزر الإعلان يفتح محادثة واتساب مباشرة مع الوكالة." },
+    { "id": "whatsapp", "lane": "agency", "col": 1, "type": "frontend", "label": "محادثة واتساب", "sublabel": "أسئلة وأسعار", "explanation": "يجيب فريق المبيعات عن الأسئلة: التاريخ، الفندق، نوع الغرفة، والسعر النهائي." },
+    { "id": "booking", "lane": "agency", "col": 2, "type": "backend", "icon": "success", "label": "الحجز والعربون", "sublabel": "تأكيد المقعد", "tag": "أهم نقطة", "explanation": "عند دفع العربون يُسجَّل المعتمر في الرحلة ويُحجز مقعده." },
+    { "id": "docs", "lane": "ops", "col": 2, "type": "database", "label": "استلام الوثائق", "sublabel": "جواز السفر والصور" },
+    { "id": "visa", "lane": "ops", "col": 3, "type": "security", "icon": "decision", "label": "طلب التأشيرة", "sublabel": "إرسال الملف", "explanation": "تُقدَّم الوثائق لطلب تأشيرة العمرة، والنتيجة إما قبول أو رفض." },
+    { "id": "flights", "lane": "ops", "col": 4, "type": "backend", "label": "الطيران والفندق", "sublabel": "تأكيد الحجوزات" },
+    { "id": "payment", "lane": "agency", "col": 4, "type": "backend", "label": "الدفع النهائي", "sublabel": "باقي المبلغ" },
+    { "id": "travel", "lane": "client", "col": 5, "type": "external", "icon": "moon", "label": "السفر للعمرة", "sublabel": "مكة والمدينة" },
+    { "id": "followup", "lane": "exc", "col": 1, "type": "security", "icon": "waiting", "label": "متابعة العميل", "sublabel": "لم يحجز بعد" },
+    { "id": "rejected", "lane": "exc", "col": 3, "type": "security", "icon": "failure", "label": "رفض التأشيرة", "sublabel": "حالة نادرة" },
+    { "id": "refund", "lane": "exc", "col": 4, "type": "security", "icon": "stop", "label": "استرجاع أو تأجيل", "sublabel": "حسب الاتفاق" }
+  ],
+  "edges": [
+    { "id": "e-contact", "from": "ad", "to": "whatsapp", "label": "يتواصل", "variant": "emphasis" },
+    { "id": "e-decide", "from": "whatsapp", "to": "booking", "label": "يقرّر", "variant": "emphasis" },
+    { "id": "e-docs", "from": "booking", "to": "docs", "label": "يرسل الوثائق" },
+    { "id": "e-submit", "from": "docs", "to": "visa", "label": "يُقدَّم" },
+    { "id": "e-approved", "from": "visa", "to": "flights", "label": "مقبولة", "variant": "emphasis" },
+    { "id": "e-pay", "from": "flights", "to": "payment", "label": "يُطلب الباقي" },
+    { "id": "e-travel", "from": "payment", "to": "travel", "label": "التذاكر", "variant": "emphasis" },
+    { "id": "e-nobook", "from": "whatsapp", "to": "followup", "label": "لم يحجز", "variant": "security", "role": "error" },
+    { "id": "e-remind", "from": "followup", "to": "whatsapp", "label": "تذكير", "variant": "dashed", "role": "return" },
+    { "id": "e-rejected", "from": "visa", "to": "rejected", "label": "مرفوضة", "variant": "security", "role": "error" },
+    { "id": "e-refund", "from": "rejected", "to": "refund", "variant": "dashed", "role": "branch" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "كيف تقرأ المخطط", "items": ["الأسهم العريضة هي الطريق الطبيعي للمعتمر", "الصف الأحمر للحالات الخاصة"] },
+    { "dot": "amber", "title": "تنبيه", "items": ["مثال توضيحي، وليس إجراءات الوكالة الفعلية"] }
+  ]
+}
