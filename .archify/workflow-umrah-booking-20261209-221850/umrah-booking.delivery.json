@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bb84743c-0189-4b73-9f34-fd216574fa75",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/user/alriwaq_travel/.archify/workflow-umrah-booking-20261209-221850/candidate.json",
+  "output": "/home/user/alriwaq_travel/.archify/workflow-umrah-booking-20261209-221850/umrah-booking.html",
+  "specification": {
+    "sha256": "d7f0e223bc333b98cd1bca985aa06b628dad847c30f060bd40275450b9b5cade",
+    "bytes": 5869
+  },
+  "artifact": {
+    "sha256": "55753339e0f0d41924a02d8ad0421c67139342766fb0857139d556987120ca46",
+    "bytes": 960445
+  }
+}
